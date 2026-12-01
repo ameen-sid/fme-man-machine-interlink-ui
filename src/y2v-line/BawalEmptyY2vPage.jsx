@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
-export default function GujratEmptyY2vPage() {
+export default function BawalEmptyY2vPage() {
   const navigate = useNavigate();
 
   return (
@@ -26,7 +26,7 @@ export default function GujratEmptyY2vPage() {
             onClick={() => navigate('/y2v-line')}
             title="Change Unit"
           >
-            Gujrat Unit
+            Bawal Unit
           </button>
           <span className="text-slate-400">/</span>
           <span className="text-blue-600 font-bold">Y2V Line</span>
@@ -38,10 +38,10 @@ export default function GujratEmptyY2vPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-slate-50/50 via-white to-amber-50/20 pointer-events-none" />
         <div className="relative z-10 flex flex-col items-center max-w-2xl">
           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight m-0 mb-3">
-            No Machines Added to Gujrat Unit
+            No Machines Added to Bawal Unit
           </h2>
           <p className="text-sm text-slate-500 m-0">
-            Y2V Line checksheets and processes have not been configured for the Gujrat Plant yet.
+            Y2V Line checksheets and processes have not been configured for the Bawal Plant yet.
           </p>
         </div>
       </div>

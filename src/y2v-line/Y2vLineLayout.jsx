@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import Y2vProcessFilters from './y2vProcessFilters';
-import GujratEmptyY2vPage from './GujratEmptyY2vPage';
+import BawalEmptyY2vPage from './BawalEmptyY2vPage';
 
 // Process views managed in dedicated folders
 import WireCuttingAndStrippingView from './processes/wireCuttingAndStripping';
@@ -13,6 +13,7 @@ import DimensionInspectionView from './processes/dimensionInspection';
 import ContinuityTestView from './processes/continuityTest';
 import WithStandVoltageView from './processes/withStandVoltage';
 import VisualInspectionView from './processes/visualInspection';
+import LineReportView from './processes/lineReport';
 
 const PROCESS_VIEWS = {
   'Wire Cutting and Stripping': WireCuttingAndStrippingView,
@@ -23,6 +24,7 @@ const PROCESS_VIEWS = {
   'Continuity Test': ContinuityTestView,
   'With-Stand Voltage': WithStandVoltageView,
   'Visual Inspection': VisualInspectionView,
+  'Line Report': LineReportView,
 };
 
 export default function Y2vLineLayout() {
@@ -33,11 +35,11 @@ export default function Y2vLineLayout() {
     location.state?.activeProcess || 'Wire Cutting and Stripping'
   );
 
-  const currentUnit = unit || 'Bawal';
-  const isGujrat = currentUnit.toLowerCase() === 'gujrat';
+  const currentUnit = unit || 'Gujrat';
+  const isBawal = currentUnit.toLowerCase() === 'bawal';
 
-  if (isGujrat) {
-    return <GujratEmptyY2vPage />;
+  if (isBawal) {
+    return <BawalEmptyY2vPage />;
   }
 
   const ActiveProcessView = PROCESS_VIEWS[activeProcess] || WireCuttingAndStrippingView;

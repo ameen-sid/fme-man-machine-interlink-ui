@@ -2,7 +2,7 @@ import React from 'react';
 import { Activity } from 'lucide-react';
 import Y2vEmptyProcessView from '../../shared/Y2vEmptyProcessView';
 
-export default function ContinuityTestView({ selectedUnitLocation = 'Bawal' }) {
+export default function ContinuityTestView({ selectedUnitLocation = 'Gujrat' }) {
   return (
     <Y2vEmptyProcessView
       processName="Continuity Test"

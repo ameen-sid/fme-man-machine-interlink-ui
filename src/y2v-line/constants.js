@@ -1,6 +1,6 @@
 export const Y2V_DEFAULT_UNITS = [
-  { id: 'Bawal', label: 'Bawal Unit' },
   { id: 'Gujrat', label: 'Gujrat Unit' },
+  { id: 'Bawal', label: 'Bawal Unit' },
 ];
 
 export const Y2V_PROCESSES = [
@@ -12,4 +12,5 @@ export const Y2V_PROCESSES = [
   { id: 'Continuity Test', label: 'Continuity Test' },
   { id: 'With-Stand Voltage', label: 'With-Stand Voltage', subLabel: 'MARU VR' },
   { id: 'Visual Inspection', label: 'Visual Inspection' },
+  { id: 'Line Report', label: 'Line Report' },
 ];

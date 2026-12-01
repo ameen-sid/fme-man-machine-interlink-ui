@@ -3,10 +3,16 @@ import { FileQuestion } from 'lucide-react';
 
 export default function Y2vEmptyProcessView({
   processName,
-  selectedUnitLocation = 'Bawal',
+  selectedUnitLocation = 'Gujrat',
   icon: ProcessIcon,
   badgeClassName = 'text-teal-600 bg-teal-50',
+  headerLeftActions = null,
+  badgeLabel,
+  emptySubject,
 }) {
+  const resolvedBadgeLabel = badgeLabel || `${processName} Process`;
+  const resolvedEmptySubject = emptySubject || processName;
+
   return (
     <div className="flex flex-col gap-4 w-full">
       {/* Top Banner: Process Overview */}
@@ -20,6 +26,7 @@ export default function Y2vEmptyProcessView({
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
+          {headerLeftActions}
           <span className="text-xs font-bold text-slate-600 bg-slate-100 border border-slate-200 py-1 px-3 rounded-full flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-slate-400"></span>
             0 Active Machines
@@ -40,14 +47,14 @@ export default function Y2vEmptyProcessView({
           className={`inline-flex items-center gap-2 text-xs font-bold py-1 px-3 rounded-full mb-3 ${badgeClassName}`}
         >
           {ProcessIcon && <ProcessIcon size={14} />}
-          <span>{processName} Process</span>
+          <span>{resolvedBadgeLabel}</span>
         </div>
         <h3 className="text-xl sm:text-2xl font-black text-slate-800 tracking-tight m-0 mb-2">
           Checksheets are not added
         </h3>
         <p className="text-sm text-slate-500 m-0 max-w-md leading-relaxed">
           The operational checksheets and machines for{' '}
-          <strong className="text-slate-800 font-bold">{processName}</strong> have not been
+          <strong className="text-slate-800 font-bold">{resolvedEmptySubject}</strong> have not been
           configured for the {selectedUnitLocation} Plant yet.
         </p>
       </div>
