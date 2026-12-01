@@ -28,6 +28,15 @@ const Icons = {
       <path d="M15 3v18" />
     </svg>
   ),
+  Y2vLine: () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="6" cy="6" r="3" />
+      <circle cx="18" cy="6" r="3" />
+      <circle cx="12" cy="18" r="3" />
+      <path d="M8.5 7.5 11 15" />
+      <path d="M15.5 7.5 13 15" />
+    </svg>
+  ),
   LogOut: () => (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" />
@@ -143,6 +152,28 @@ export default function Sidebar({ isCollapsed, onToggleCollapse }) {
           >
             <Icons.DailyReport />
             {!isCollapsed && <span className="font-bold">Daily Machine Report</span>}
+          </NavLink>
+
+          {/* 4. Y2V Line Link */}
+          <NavLink
+            to="/y2v-line"
+            className={({ isActive }) =>
+              isCollapsed
+                ? `flex items-center justify-center w-11 h-11 mx-auto rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 text-white shadow-md shadow-blue-500/20'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`
+                : `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all text-left cursor-pointer ${
+                    isActive
+                      ? 'bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 text-white shadow-md shadow-blue-500/20'
+                      : 'text-slate-600 hover:bg-slate-100'
+                  }`
+            }
+            title="Y2V Line"
+          >
+            <Icons.Y2vLine />
+            {!isCollapsed && <span className="font-bold">Y2V Line</span>}
           </NavLink>
         </nav>
       </div>

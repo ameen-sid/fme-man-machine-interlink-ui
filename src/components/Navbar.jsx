@@ -24,6 +24,8 @@ export default function Navbar() {
   // Parse path segments for breadcrumbs
   const pathParts = location.pathname.split('/').filter(Boolean);
   const isDashboard = pathParts[0] === 'dashboard' || pathParts.length === 0;
+  const isY2vLine = pathParts[0] === 'y2v-line';
+  const isDailyReport = pathParts[0] === 'daily-machine-report';
 
   // Breadcrumbs items
   const unit = pathParts[1] ? decodeURIComponent(pathParts[1]) : null;
@@ -47,6 +49,27 @@ export default function Navbar() {
 
         {isDashboard ? (
           <span className="font-semibold text-slate-800">Dashboard</span>
+        ) : isDailyReport ? (
+          <span className="font-semibold text-slate-800">Daily Machine Report</span>
+        ) : isY2vLine ? (
+          <>
+            <button
+              type="button"
+              className="cursor-pointer hover:text-blue-600 bg-transparent border-none p-0 text-slate-500"
+              onClick={() => navigate('/y2v-line')}
+            >
+              Y2V Line
+            </button>
+
+            {unit && (
+              <>
+                <span className="text-slate-300 font-bold">&gt;</span>
+                <span className="font-semibold text-slate-800">
+                  {unit} Unit
+                </span>
+              </>
+            )}
+          </>
         ) : (
           <>
             <button

@@ -9,6 +9,7 @@ import OperationalUnitRouter from './machine-checksheets/OperationalUnitRouter';
 import MachineDetailPage from './machine-checksheets/MachineDetailPage';
 import ChecksheetDetailPage from './machine-checksheets/ChecksheetDetailPage';
 import MachineDailyStatusPage from './machine-checksheets/MachineDailyStatusPage';
+import { Y2vUnitSelectionPage, Y2vLineLayout } from './y2v-line';
 
 export default function App() {
   return (
@@ -26,6 +27,15 @@ export default function App() {
             <Route path="daily-machine-report" element={<MachineDailyStatusPage />} />
             <Route path="machine-daily-status" element={<Navigate to="/daily-machine-report" replace />} />
             <Route path="machine-daily-summary" element={<Navigate to="/daily-machine-report" replace />} />
+
+            {/* Y2V Line Nested Routes */}
+            <Route path="y2v-line">
+              {/* 1. Select Unit (Bawal / Gujrat) */}
+              <Route index element={<Y2vUnitSelectionPage />} />
+
+              {/* 2. Selected Unit Y2V Line Process View */}
+              <Route path=":unit" element={<Y2vLineLayout />} />
+            </Route>
 
             {/* Machine Checksheets Nested Routes */}
             <Route path="machine-checksheet">
